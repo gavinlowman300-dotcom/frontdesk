@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crown Plumbing Service | AI Front Desk demo</title>
+<style>
+  :root { --ink:#0f1f2e; --ink-2:#44566a; --line:#dbe4ec; --bg:#f5f8fb; --brand:#292963; font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; }
+  * { box-sizing:border-box } body { margin:0; color:var(--ink); background:var(--bg); line-height:1.5 }
+  .demo-bar { background:#111c26; color:#d9e6f0; font-size:13px; text-align:center; padding:8px 12px } .demo-bar b { color:#fff }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px }
+  header { background:#fff; border-bottom:1px solid var(--line) } .nav { display:flex; align-items:center; justify-content:space-between; height:64px }
+  .logo { font-weight:700; font-size:20px; color:var(--brand) } .phone { font-weight:600 }
+  .hero { background:linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 70%, #13b5a5)); color:#fff; padding:64px 0 72px }
+  .hero h1 { font-size:clamp(28px,4.5vw,44px); line-height:1.15; margin:0 0 12px; max-width:640px } .hero p { font-size:18px; max-width:560px; margin:0 0 24px; opacity:.92 }
+  .btn { border:0; border-radius:999px; padding:12px 22px; font-size:16px; font-weight:600; cursor:pointer; background:#fff; color:var(--brand) }
+  section.block { padding:48px 0 } h2 { font-size:26px; margin:0 0 20px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px } .card h3 { margin:0 0 6px; font-size:17px } .card p { margin:0; color:var(--ink-2); font-size:15px }
+  .price { color:var(--brand) !important; font-weight:700; margin-top:8px !important } .facts { display:flex; flex-wrap:wrap; gap:24px; color:var(--ink-2) }
+  .owner { background:#fff8ef; border:1px solid #f1d9b8; border-radius:14px; padding:20px } .owner h2 { font-size:20px; margin-bottom:6px } .owner .sub { color:var(--ink-2); margin:0 0 14px; font-size:14px }
+  .alert { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:10px } .alert .from { font-size:12px; color:var(--ink-2) } .alert .subj { font-weight:700; margin:2px 0 8px }
+  .alert dl { display:grid; grid-template-columns:110px 1fr; gap:2px 10px; margin:0; font-size:14px } .alert dt { color:var(--ink-2) } .alert dd { margin:0 }
+  .empty { color:var(--ink-2); font-style:italic } footer { padding:28px 0 120px; color:var(--ink-2); font-size:13px; border-top:1px solid var(--line) }
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Demo prepared for Crown Plumbing Service:</b> a preview of an AI front desk on your website. Private preview link (not indexed), not affiliated with your current site. Answers in this demo are sample answers, not live AI.</div>
+<header><div class="wrap nav"><div class="logo">Crown Plumbing Service</div><span class="phone">972-346-2332</span></div></header>
+<section class="hero"><div class="wrap"><h1>Family-run plumbing for Prosper and nearby towns since 2006.</h1><p>Water heaters, drains, gas lines, slab leaks and more. Ask our assistant anything, any time, or leave your details and we will call you during business hours.</p><button class="btn" id="cta">Get a free estimate</button></div></section>
+<section class="block"><div class="wrap"><h2>Services</h2><div class="grid"><div class="card"><h3>Water heater replacement</h3><p>Replace a worn-out tank water heater. Tankless installs are also available.</p><p class="price">Starts at $1,820 (published price)</p></div><div class="card"><h3>Water heater flush</h3><p>Flush sediment out of a tank or tankless water heater.</p><p class="price">Tank flush $225, tankless flush $365 (published prices)</p></div><div class="card"><h3>Drain clog clearing</h3><p>Clear clogged sinks, toilets and main lines.</p><p class="price">Sink clog $245, toilet clog with auger $185, main line clog $325 (published prices)</p></div><div class="card"><h3>Faucet installation</h3><p>Install a single or double faucet.</p><p class="price">$245 (published price)</p></div><div class="card"><h3>Garbage disposal install</h3><p>Install a new garbage disposal.</p><p class="price">$365 (published price)</p></div><div class="card"><h3>Diagnostic visit</h3><p>When the cause of a problem is unknown, a plumber comes out to find it.</p><p class="price">$245 to $285 for the first hour (published price)</p></div></div></div></section>
+<section class="block" style="padding-top:0"><div class="wrap facts"><div><b>Service area:</b> Prosper, Celina, McKinney, Frisco, Allen, Plano, Fairview, Little Elm, Melissa, Anna, Aubrey, Weston, Gunter</div><div><b>Hours:</b> Mon-Fri 8:00 AM - 5:00 PM. Sat &amp; Sun closed. The assistant answers 24/7.</div></div></section>
+<section class="block" style="padding-top:0"><div class="wrap"><div class="owner" aria-live="polite">
+  <h2>What the owner gets</h2>
+  <p class="sub">Each time the assistant books an estimate, the owner gets an email like this within a minute, even at 11 PM.</p>
+  <div id="inbox"><p class="empty">No requests yet. Open the chat in the corner and book an estimate to see one arrive here.</p></div>
+</div></div></section>
+<footer><div class="wrap">AI Front Desk demo by Gavin Lowman.</div></footer>
+<script src="widget.js"></script>
+<script>
+(function () {
+  var cfg = {"id":"crown-plumbing","name":"Crown Plumbing Service","ownerFirstName":"the owner","phoneDisplay":"972-346-2332","brandColor":"#292963","area":["Prosper","Celina","McKinney","Frisco","Allen","Plano","Fairview","Little Elm","Melissa","Anna","Aubrey","Weston","Gunter"],"hours":"Mon-Fri 8:00 AM - 5:00 PM. Sat \u0026 Sun closed. The assistant answers 24/7.","services":[{"name":"Water heater replacement","desc":"Replace a worn-out tank water heater. Tankless installs are also available.","price":"Starts at $1,820 (published price)"},{"name":"Water heater flush","desc":"Flush sediment out of a tank or tankless water heater.","price":"Tank flush $225, tankless flush $365 (published prices)"},{"name":"Drain clog clearing","desc":"Clear clogged sinks, toilets and main lines.","price":"Sink clog $245, toilet clog with auger $185, main line clog $325 (published prices)"},{"name":"Faucet installation","desc":"Install a single or double faucet.","price":"$245 (published price)"},{"name":"Garbage disposal install","desc":"Install a new garbage disposal.","price":"$365 (published price)"},{"name":"Diagnostic visit","desc":"When the cause of a problem is unknown, a plumber comes out to find it.","price":"$245 to $285 for the first hour (published price)"}],"facts":["Crown Plumbing Service has served homes and businesses since 2006.","Texas Master Plumber License M-37627. Licensed and insured.","Estimates are free when you already know the job you need. A diagnostic visit is $245 to $285 for the first hour.","The office does not take after-hours or weekend calls, and is closed on Christmas Day and New Year's Day."],"askOwner":["exact arrival times","anything about a past job or a complaint","senior, veteran or other discounts","pricing for jobs not listed","commercial projects"]};
+  function e(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+  function onLead(l) {
+    var inbox = document.getElementById('inbox'), empty = inbox.querySelector('.empty'); if (empty) empty.remove();
+    var outside = !cfg.area.some(function (a) { return String(l.city).toLowerCase().indexOf(a.toLowerCase()) !== -1; });
+    var box = e('div', 'alert');
+    box.appendChild(e('div', 'from', 'To the owner \u00b7 ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })));
+    box.appendChild(e('div', 'subj', 'New estimate request: ' + l.need + ' in ' + l.city));
+    var dl = e('dl');
+    [['Name', l.name], ['Phone', l.phone], ['City', l.city + (outside ? ' (outside usual area: your call)' : '')], ['Needs', l.need],
+     ['Best time', l.preferred_time || 'not given'], ['Next step', 'Call to confirm a time. The assistant promised no price or time.']]
+      .forEach(function (r) { dl.appendChild(e('dt', null, r[0])); dl.appendChild(e('dd', null, r[1])); });
+    box.appendChild(dl); inbox.insertBefore(box, inbox.firstChild);
+  }
+  var fd = window.FrontDesk.mount({ config: cfg, api: null, onLead: onLead });
+  document.getElementById('cta').addEventListener('click', function () { fd.open(); setTimeout(function () { fd.send('Book a free estimate'); }, 400); });
+})();
+</script>
+</body>
+</html>

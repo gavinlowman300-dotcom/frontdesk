@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Texas Custom Garage Doors | AI Front Desk demo</title>
+<style>
+  :root { --ink:#0f1f2e; --ink-2:#44566a; --line:#dbe4ec; --bg:#f5f8fb; --brand:#1f3a5f; font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif; }
+  * { box-sizing:border-box } body { margin:0; color:var(--ink); background:var(--bg); line-height:1.5 }
+  .demo-bar { background:#111c26; color:#d9e6f0; font-size:13px; text-align:center; padding:8px 12px } .demo-bar b { color:#fff }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 20px }
+  header { background:#fff; border-bottom:1px solid var(--line) } .nav { display:flex; align-items:center; justify-content:space-between; height:64px }
+  .logo { font-weight:700; font-size:20px; color:var(--brand) } .phone { font-weight:600 }
+  .hero { background:linear-gradient(135deg, var(--brand), color-mix(in srgb, var(--brand) 70%, #13b5a5)); color:#fff; padding:64px 0 72px }
+  .hero h1 { font-size:clamp(28px,4.5vw,44px); line-height:1.15; margin:0 0 12px; max-width:640px } .hero p { font-size:18px; max-width:560px; margin:0 0 24px; opacity:.92 }
+  .btn { border:0; border-radius:999px; padding:12px 22px; font-size:16px; font-weight:600; cursor:pointer; background:#fff; color:var(--brand) }
+  section.block { padding:48px 0 } h2 { font-size:26px; margin:0 0 20px }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px } .card h3 { margin:0 0 6px; font-size:17px } .card p { margin:0; color:var(--ink-2); font-size:15px }
+  .price { color:var(--brand) !important; font-weight:700; margin-top:8px !important } .facts { display:flex; flex-wrap:wrap; gap:24px; color:var(--ink-2) }
+  .owner { background:#fff8ef; border:1px solid #f1d9b8; border-radius:14px; padding:20px } .owner h2 { font-size:20px; margin-bottom:6px } .owner .sub { color:var(--ink-2); margin:0 0 14px; font-size:14px }
+  .alert { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:10px } .alert .from { font-size:12px; color:var(--ink-2) } .alert .subj { font-weight:700; margin:2px 0 8px }
+  .alert dl { display:grid; grid-template-columns:110px 1fr; gap:2px 10px; margin:0; font-size:14px } .alert dt { color:var(--ink-2) } .alert dd { margin:0 }
+  .empty { color:var(--ink-2); font-style:italic } footer { padding:28px 0 120px; color:var(--ink-2); font-size:13px; border-top:1px solid var(--line) }
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Demo prepared for Texas Custom Garage Doors:</b> a preview of an AI front desk on your website. Private preview link (not indexed), not affiliated with your current site. Answers in this demo are sample answers, not live AI.</div>
+<header><div class="wrap nav"><div class="logo">Texas Custom Garage Doors</div><span class="phone">(469) 667-9464</span></div></header>
+<section class="hero"><div class="wrap"><h1>Garage door repair, openers and custom cedar doors from Prosper.</h1><p>Serving our community for more than 15 years. Ask our assistant anything, any time, or request a free estimate on an installation or repair in under a minute.</p><button class="btn" id="cta">Get a free estimate</button></div></section>
+<section class="block"><div class="wrap"><h2>Services</h2><div class="grid"><div class="card"><h3>Garage door repair</h3><p>Repairs for garage doors and their parts.</p><p class="price">Quoted after a free look</p></div><div class="card"><h3>Garage door installation</h3><p>New residential and commercial overhead doors.</p><p class="price">Quoted after a free look</p></div><div class="card"><h3>Spring replacement and repair</h3><p>Replace or repair broken garage door springs.</p><p class="price">Quoted after a free look</p></div><div class="card"><h3>Opener installation and repair</h3><p>Install a new garage door opener or fix the one you have.</p><p class="price">Quoted after a free look</p></div><div class="card"><h3>Custom cedar doors</h3><p>Custom wood doors built locally in North Texas, plus full view glass doors.</p><p class="price">Quoted after a free look</p></div></div></div></section>
+<section class="block" style="padding-top:0"><div class="wrap facts"><div><b>Service area:</b> Prosper, Frisco, Celina, McKinney, Plano, Denton, Sherman, Greenville, Tyler, Longview, Waxahachie, Denison</div><div><b>Hours:</b> Mon-Fri: 8:30AM-5:30PM. Sat: Emergencies Only. Sun: Closed. The assistant answers 24/7.</div></div></section>
+<section class="block" style="padding-top:0"><div class="wrap"><div class="owner" aria-live="polite">
+  <h2>What the owner gets</h2>
+  <p class="sub">Each time the assistant books an estimate, the owner gets an email like this within a minute, even at 11 PM.</p>
+  <div id="inbox"><p class="empty">No requests yet. Open the chat in the corner and book an estimate to see one arrive here.</p></div>
+</div></div></section>
+<footer><div class="wrap">AI Front Desk demo by Gavin Lowman.</div></footer>
+<script src="widget.js"></script>
+<script>
+(function () {
+  var cfg = {"id":"texas-custom-garage-doors","name":"Texas Custom Garage Doors","ownerFirstName":"the owner","phoneDisplay":"(469) 667-9464","brandColor":"#1f3a5f","area":["Prosper","Frisco","Celina","McKinney","Plano","Denton","Sherman","Greenville","Tyler","Longview","Waxahachie","Denison"],"hours":"Mon-Fri: 8:30AM-5:30PM. Sat: Emergencies Only. Sun: Closed. The assistant answers 24/7.","services":[{"name":"Garage door repair","desc":"Repairs for garage doors and their parts.","price":"Quoted after a free look"},{"name":"Garage door installation","desc":"New residential and commercial overhead doors.","price":"Quoted after a free look"},{"name":"Spring replacement and repair","desc":"Replace or repair broken garage door springs.","price":"Quoted after a free look"},{"name":"Opener installation and repair","desc":"Install a new garage door opener or fix the one you have.","price":"Quoted after a free look"},{"name":"Custom cedar doors","desc":"Custom wood doors built locally in North Texas, plus full view glass doors.","price":"Quoted after a free look"}],"facts":["Texas Custom Garage Doors has been in business serving the community for more than 15 years. The team is licensed and trained.","It is part of a family-owned company that also operates as Cedar Creek Garage Doors.","The main office is in Prosper, with a satellite office near Canton to serve north and east Texas.","Steel roll-up doors are available for commercial customers."],"askOwner":["exact arrival times","emergency availability on a specific day","brands and warranty details","anything about a past job or a complaint"]};
+  function e(t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+  function onLead(l) {
+    var inbox = document.getElementById('inbox'), empty = inbox.querySelector('.empty'); if (empty) empty.remove();
+    var outside = !cfg.area.some(function (a) { return String(l.city).toLowerCase().indexOf(a.toLowerCase()) !== -1; });
+    var box = e('div', 'alert');
+    box.appendChild(e('div', 'from', 'To the owner \u00b7 ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })));
+    box.appendChild(e('div', 'subj', 'New estimate request: ' + l.need + ' in ' + l.city));
+    var dl = e('dl');
+    [['Name', l.name], ['Phone', l.phone], ['City', l.city + (outside ? ' (outside usual area: your call)' : '')], ['Needs', l.need],
+     ['Best time', l.preferred_time || 'not given'], ['Next step', 'Call to confirm a time. The assistant promised no price or time.']]
+      .forEach(function (r) { dl.appendChild(e('dt', null, r[0])); dl.appendChild(e('dd', null, r[1])); });
+    box.appendChild(dl); inbox.insertBefore(box, inbox.firstChild);
+  }
+  var fd = window.FrontDesk.mount({ config: cfg, api: null, onLead: onLead });
+  document.getElementById('cta').addEventListener('click', function () { fd.open(); setTimeout(function () { fd.send('Book a free estimate'); }, 400); });
+})();
+</script>
+</body>
+</html>
