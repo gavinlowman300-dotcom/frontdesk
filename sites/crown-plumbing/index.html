@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crown Plumbing Service | Website demo</title>
+<style>
+:root{--brand:#6b6bff;--accent:#f2c46d;--bg:#07080b;--ink:#f4f2ee;--mute:#9a9ca3;--line:rgba(255,255,255,.12);
+ --sans:"Inter","Segoe UI",system-ui,-apple-system,Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--p:0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;overflow-x:hidden}
+.demo-bar{position:relative;z-index:5;background:#16181d;color:#c9cbd1;font-size:12.5px;text-align:center;padding:7px 12px}.demo-bar b{color:#fff}
+nav{position:fixed;inset:34px 0 auto 0;z-index:4;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(18px,4vw,48px);mix-blend-mode:difference}
+nav .logo{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}nav a{color:var(--ink);text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-left:22px}
+canvas#orb{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:g 1s steps(4) infinite}
+@keyframes g{to{transform:translate(3%,-2%)}}
+main{position:relative;z-index:2}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(18px,4vw,48px) 7vh}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.big{font-size:clamp(64px,17vw,260px);line-height:.82;font-weight:800;letter-spacing:-.04em;margin:0;text-transform:uppercase;
+ transform:translateY(calc(var(--p) * -60px)) scale(calc(1 + var(--p) * .08));opacity:calc(1 - var(--p) * 1.2);transform-origin:left bottom}
+.hero .sub{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:28px;flex-wrap:wrap}
+.hero h1{font-size:clamp(22px,3vw,40px);font-weight:600;margin:0;max-width:760px;line-height:1.1;text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--ink);color:var(--ink);background:transparent;border-radius:999px;padding:14px 26px;font:600 14px var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.btn:hover{background:var(--ink);color:var(--bg)}.btn.solid{background:var(--brand);border-color:var(--brand);color:#fff}
+section{padding:18vh clamp(18px,4vw,48px)}
+.intro p{font-size:clamp(24px,3.4vw,48px);line-height:1.18;max-width:1100px;margin:0;font-weight:500;letter-spacing:-.01em}
+.intro p .dim{color:var(--mute)}
+.label{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin:0 0 40px;display:flex;gap:16px;align-items:center}.label:after{content:"";flex:1;height:1px;background:var(--line)}
+.svcs{list-style:none;margin:0;padding:0}.svc{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:34px 0;border-top:1px solid var(--line);transition:.4s}
+.svc:hover{padding-left:16px}.svc .num{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:28px}
+.svc h3{font-size:clamp(26px,3.6vw,52px);margin:0 0 8px;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.svc p{margin:0;color:var(--mute);max-width:640px;font-size:17px}.svc .price{color:var(--ink);margin-top:8px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.stat{background:var(--bg);padding:40px 28px}.stat b{display:block;font-size:clamp(40px,5vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1}.stat span{color:var(--mute);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:48px}.info h4{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin:0 0 12px;font-weight:500}
+.info p,.info li{font-size:19px;margin:0 0 8px}.info ul{padding-left:18px;margin:0}
+.cta{text-align:center;padding-bottom:26vh}.cta h2{font-size:clamp(48px,11vw,170px);line-height:.86;margin:0 0 40px;letter-spacing:-.04em;text-transform:uppercase;font-weight:800}
+.cta h2 em{font-family:var(--serif);font-weight:400;text-transform:none;color:var(--accent)}
+.owner{max-width:720px;margin:0 auto;border:1px solid var(--line);border-radius:18px;padding:26px;background:rgba(255,255,255,.03);text-align:left}
+.owner h4{margin:0 0 4px;font-size:13px;letter-spacing:.2em;text-transform:uppercase}.owner .s{color:var(--mute);font-size:14px;margin:0 0 12px}
+.alert{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}.alert .subj{font-weight:700;margin:2px 0 8px}.alert .from{font-size:12px;color:var(--mute)}
+.alert dl{display:grid;grid-template-columns:110px 1fr;gap:2px 10px;margin:0;font-size:14px}.alert dt{color:var(--mute)}.alert dd{margin:0}.empty{color:var(--mute);font-style:italic;margin:0}
+footer{position:relative;z-index:2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px clamp(18px,4vw,48px) 110px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.grain{animation:none}.big{transform:none;opacity:1}}
+@media (max-width:640px){nav a{display:none}.svc{grid-template-columns:48px 1fr}}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Website demo prepared for Crown Plumbing Service</b> by HLMG Marketing. Private preview link (not indexed), not affiliated with any current site. The chat uses sample answers, not live AI.</div>
+<nav><span class="logo">Crown Plumbing Service</span><span><a href="#services">Services</a><a href="#info">About</a><a href="#contact">Contact</a></span></nav>
+<canvas id="orb" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<main>
+  <header class="hero">
+    <div class="kicker">Prosper, Texas · since 2006</div>
+    <p class="big">Crown</p>
+    <div class="sub"><h1>Family-run plumbing, <em>done right the first time.</em></h1><button class="btn solid" data-book>Get a free estimate &rarr;</button></div>
+  </header>
+  <section class="intro"><p class="reveal">Water heaters, drains, gas lines and slab leaks for Prosper and the towns around it, from a licensed Texas Master Plumber. <span class="dim">Questions at midnight? Our assistant answers 24/7 and books your request.</span></p></section>
+  <section id="services"><p class="label">What we do</p><ul class="svcs">
+      <li class="svc reveal"><span class="num">01</span><div><h3>Water heater replacement</h3><p>Replace a worn-out tank water heater. Tankless installs are also available.</p><p class="price">Starts at $1,820 (published price)</p></div></li>
+      <li class="svc reveal"><span class="num">02</span><div><h3>Water heater flush</h3><p>Flush sediment out of a tank or tankless water heater.</p><p class="price">Tank flush $225, tankless flush $365 (published prices)</p></div></li>
+      <li class="svc reveal"><span class="num">03</span><div><h3>Drain clog clearing</h3><p>Clear clogged sinks, toilets and main lines.</p><p class="price">Sink clog $245, toilet clog with auger $185, main line clog $325 (published prices)</p></div></li>
+      <li class="svc reveal"><span class="num">04</span><div><h3>Faucet installation</h3><p>Install a single or double faucet.</p><p class="price">$245 (published price)</p></div></li>
+      <li class="svc reveal"><span class="num">05</span><div><h3>Garbage disposal install</h3><p>Install a new garbage disposal.</p><p class="price">$365 (published price)</p></div></li>
+      <li class="svc reveal"><span class="num">06</span><div><h3>Diagnostic visit</h3><p>When the cause of a problem is unknown, a plumber comes out to find it.</p><p class="price">$245 to $285 for the first hour (published price)</p></div></li>
+    </ul></section>
+  <section style="padding-top:0"><div class="stats"><div class="stat reveal"><b>2006</b><span>Serving homes since</span></div><div class="stat reveal"><b>13</b><span>Towns served</span></div><div class="stat reveal"><b>24/7</b><span>Assistant answers</span></div></div></section>
+  <section id="info" style="padding-top:0"><p class="label">Details</p><div class="info">
+    <div class="reveal"><h4>Service area</h4><p>Prosper, Celina, McKinney, Frisco, Allen, Plano, Fairview, Little Elm, Melissa, Anna, Aubrey, Weston, Gunter</p></div>
+    <div class="reveal"><h4>Hours</h4><p>Mon-Fri 8:00 AM - 5:00 PM. Sat &amp; Sun closed. The assistant answers 24/7.</p><p>972-346-2332</p></div>
+    <div class="reveal"><h4>Good to know</h4><ul><li>Crown Plumbing Service has served homes and businesses since 2006.</li><li>Texas Master Plumber License M-37627. Licensed and insured.</li><li>Estimates are free when you already know the job you need. A diagnostic visit is $245 to $285 for the first hour.</li><li>The office does not take after-hours or weekend calls, and is closed on Christmas Day and New Year's Day.</li></ul></div>
+  </div></section>
+  <section class="cta" id="contact"><h2 class="reveal">Let's get <em>started.</em></h2><button class="btn solid" data-book>Book with our assistant &rarr;</button>
+    <div class="owner reveal" style="margin-top:60px" aria-live="polite"><h4>What the owner gets</h4><p class="s">Each request the assistant books lands in the owner's email within a minute, even at 11 PM.</p><div id="inbox"><p class="empty">Open the chat and book an estimate to see one arrive here.</p></div></div>
+  </section>
+</main>
+<footer><span>&copy; 2026 Crown Plumbing Service</span><span>Website + AI assistant demo by HLMG Marketing</span></footer>
+<script src="widget.js"></script>
+<script>
+(function(){
+var cfg={"id":"crown-plumbing","name":"Crown Plumbing Service","ownerFirstName":"the owner","phoneDisplay":"972-346-2332","brandColor":"#6b6bff","area":["Prosper","Celina","McKinney","Frisco","Allen","Plano","Fairview","Little Elm","Melissa","Anna","Aubrey","Weston","Gunter"],"hours":"Mon-Fri 8:00 AM - 5:00 PM. Sat & Sun closed. The assistant answers 24/7.","services":[{"name":"Water heater replacement","desc":"Replace a worn-out tank water heater. Tankless installs are also available.","price":"Starts at $1,820 (published price)"},{"name":"Water heater flush","desc":"Flush sediment out of a tank or tankless water heater.","price":"Tank flush $225, tankless flush $365 (published prices)"},{"name":"Drain clog clearing","desc":"Clear clogged sinks, toilets and main lines.","price":"Sink clog $245, toilet clog with auger $185, main line clog $325 (published prices)"},{"name":"Faucet installation","desc":"Install a single or double faucet.","price":"$245 (published price)"},{"name":"Garbage disposal install","desc":"Install a new garbage disposal.","price":"$365 (published price)"},{"name":"Diagnostic visit","desc":"When the cause of a problem is unknown, a plumber comes out to find it.","price":"$245 to $285 for the first hour (published price)"}],"facts":["Crown Plumbing Service has served homes and businesses since 2006.","Texas Master Plumber License M-37627. Licensed and insured.","Estimates are free when you already know the job you need. A diagnostic visit is $245 to $285 for the first hour.","The office does not take after-hours or weekend calls, and is closed on Christmas Day and New Year's Day."],"askOwner":["exact arrival times","anything about a past job or a complaint","senior, veteran or other discounts","pricing for jobs not listed","commercial projects"]};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// scroll progress for hero
+function onScroll(){document.documentElement.style.setProperty('--p',Math.min(1,scrollY/innerHeight).toFixed(3))}addEventListener('scroll',onScroll,{passive:true});onScroll();
+// reveal on scroll
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+// 3D particle orb in brand color, reacts to scroll and pointer
+var cv=document.getElementById('orb'),x=cv.getContext('2d'),W,H,D=Math.min(2,devicePixelRatio||1),pts=[],N=innerWidth<700?700:1400,mx=0,my=0;
+function hex(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(function(c){return c+c}).join('');var n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]}
+var B=hex(cfg.brandColor||'#4a6cf7'),A=hex("#f2c46d");
+function size(){W=cv.width=innerWidth*D;H=cv.height=innerHeight*D}addEventListener('resize',size);size();
+for(var i=0;i<N;i++){var u=Math.random()*2-1,t=Math.random()*Math.PI*2,r=Math.sqrt(1-u*u);pts.push([r*Math.cos(t),u,r*Math.sin(t),Math.random()])}
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+var t0=0;function frame(t){var p=Math.min(1.6,scrollY/innerHeight),ry=t*.00012+mx*.8+p*1.2,rx=.35+my*.5+p*.4,cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
+ var R=Math.min(W,H)*(.30+p*.22),ox=W*(innerWidth<700?.5:.68-p*.18),oy=H*(.42+p*.08);x.clearRect(0,0,W,H);
+ for(var i=0;i<pts.length;i++){var q=pts[i],wob=1+.06*Math.sin(t*.0012+q[3]*12+q[1]*4),X=q[0]*wob,Y=q[1]*wob,Z=q[2]*wob;
+  var x1=X*cy-Z*sy,z1=X*sy+Z*cy,y1=Y*cx-z1*sx,z2=Y*sx+z1*cx,s=1.8/(2.6-z2),px=ox+x1*R*s,py=oy+y1*R*s,a=Math.max(.05,(z2+1)/2),c=q[3]>.82?A:B;
+  x.fillStyle='rgba('+c[0]+','+c[1]+','+c[2]+','+Math.min(1,a*1.15+.1).toFixed(3)+')';x.beginPath();x.arc(px,py,(1+a*2.4)*D,0,6.283);x.fill()}
+ if(!reduce)requestAnimationFrame(frame)}requestAnimationFrame(frame);
+// AI assistant (scripted demo)
+function e(t,c,s){var n=document.createElement(t);if(c)n.className=c;if(s!=null)n.textContent=s;return n}
+function onLead(l){var inbox=document.getElementById('inbox'),em=inbox.querySelector('.empty');if(em)em.remove();var b=e('div','alert');
+ b.appendChild(e('div','from','To the owner \u00b7 '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})));b.appendChild(e('div','subj','New request: '+l.need+' in '+l.city));
+ var dl=e('dl');[['Name',l.name],['Phone',l.phone],['City',l.city],['Needs',l.need],['Best time',l.preferred_time||'not given']].forEach(function(r){dl.appendChild(e('dt',null,r[0]));dl.appendChild(e('dd',null,r[1]))});b.appendChild(dl);inbox.insertBefore(b,inbox.firstChild)}
+var fd=window.FrontDesk.mount({config:cfg,api:null,onLead:onLead});
+document.querySelectorAll('[data-book]').forEach(function(btn){btn.addEventListener('click',function(){fd.open();setTimeout(function(){fd.send('Book a free estimate')},400)})});
+})();
+</script>
+</body>
+</html>
